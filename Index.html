@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E Football League 2025</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: #f9fafb;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px 0;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    section {
+      margin: 40px auto;
+      width: 90%;
+      max-width: 900px;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    h2 {
+      color: #60a5fa;
+      border-bottom: 2px solid #3b82f6;
+      padding-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #334155;
+      padding: 10px;
+    }
+    th {
+      background: #3b82f6;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #111827;
+    }
+    input {
+      width: 50px;
+      text-align: center;
+      background: #1e293b;
+      color: white;
+      border: 1px solid #334155;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 20px;
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #059669;
+    }
+    footer {
+      margin: 30px 0;
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>⚽ E Football League 2025 ⚽</header>
+
+  <section>
+    <h2>Teams</h2>
+    <ul style="list-style:none; padding:0; font-size:1.1rem;">
+      <li>1. Manchester United</li>
+      <li>2. Manchester City</li>
+      <li>3. Arsenal FC</li>
+      <li>4. Sporting CP</li>
+      <li>5. Real Madrid C.F</li>
+      <li>6. Tottenham Hotspurs</li>
+      <li>7. Mohan Bagan SG</li>
+      <li>8. FC Barcelona</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Fixtures</h2>
+    <table>
+      <tr><th>Date</th><th>Home</th><th></th><th>Away</th></tr>
+      <tr><td>Oct 10</td><td>Manchester United</td><td>vs</td><td>Arsenal FC</td></tr>
+      <tr><td>Oct 11</td><td>Manchester City</td><td>vs</td><td>Sporting CP</td></tr>
+      <tr><td>Oct 13</td><td>Real Madrid C.F</td><td>vs</td><td>FC Barcelona</td></tr>
+      <tr><td>Oct 15</td><td>Tottenham Hotspurs</td><td>vs</td><td>Mohan Bagan SG</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Points Table</h2>
+    <table id="pointsTable">
+      <tr>
+        <th>Team</th>
+        <th>Played</th>
+        <th>Won</th>
+        <th>Draw</th>
+        <th>Lost</th>
+        <th>Points</th>
+      </tr>
+      <tr><td>Manchester United</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Manchester City</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Arsenal FC</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Sporting CP</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Real Madrid C.F</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Tottenham Hotspurs</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Mohan Bagan SG</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>FC Barcelona</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    </table>
+
+    <h3 style="margin-top:25px;">Update Match Results</h3>
+    <p>Enter Team Name & Result (Win/Draw/Loss)</p>
+    <input id="team" placeholder="Team name" />
+    <select id="result">
+      <option value="win">Win</option>
+      <option value="draw">Draw</option>
+      <option value="loss">Loss</option>
+    </select>
+    <button onclick="updatePoints()">Update</button>
+  </section>
+
+  <footer>© 2025 E Football League | Created for GitHub Pages</footer>
+
+  <script>
+    function updatePoints() {
+      const teamName = document.getElementById('team').value.trim();
+      const result = document.getElementById('result').value;
+      const table = document.getElementById('pointsTable');
+      let found = false;
+
+      for (let i = 1; i < table.rows.length; i++) {
+        const row = table.rows[i];
+        const name = row.cells[0].innerText;
+        if (name.toLowerCase() === teamName.toLowerCase()) {
+          let played = parseInt(row.cells[1].innerText) + 1;
+          let won = parseInt(row.cells[2].innerText);
+          let draw = parseInt(row.cells[3].innerText);
+          let lost = parseInt(row.cells[4].innerText);
+          let points = parseInt(row.cells[5].innerText);
+
+          if (result === "win") {
+            won += 1; points += 3;
+          } else if (result === "draw") {
+            draw += 1; points += 1;
+          } else if (result === "loss") {
+            lost += 1;
+          }
+
+          row.cells[1].innerText = played;
+          row.cells[2].innerText = won;
+          row.cells[3].innerText = draw;
+          row.cells[4].innerText = lost;
+          row.cells[5].innerText = points;
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) alert("Team not found!");
+      document.getElementById('team').value = "";
+    }
+  </script>
+</body>
+</html>
